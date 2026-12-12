@@ -168,6 +168,7 @@
     nome: "Maria Clara Brene",
     email: "brenemariaclara@gmail.com",
     whatsapp: "(38) 99936-8705",
+    discord: "maribrene",
     links: {
       github: "https://github.com/mari-brene",
       linkedin: "https://www.linkedin.com/in/maria-clara-galvao",
@@ -214,7 +215,7 @@
         projetos: "o que já construí", stack: "tecnologias que uso", formacao: "formação e idiomas",
         contato: "onde me encontrar", neofetch: "resumo do sistema, ao vivo",
         github: "meus repositórios, ao vivo", tema: "troca o tema de cores", lang: "muda o idioma (pt / en)",
-        whatsapp: "abre conversa no WhatsApp", linkedin: "abre meu LinkedIn", email: "envia um e-mail", clear: "limpa a tela",
+        whatsapp: "abre conversa no WhatsApp", discord: "copia meu usuário do Discord", linkedin: "abre meu LinkedIn", email: "envia um e-mail", clear: "limpa a tela",
       },
       sobre: `Graduada em Análise e Desenvolvimento de Sistemas, com experiência prática em aplicações web e mobile e integração de sistemas. Já participei do desenvolvimento de soluções Full Stack para clientes reais e hoje construo um CRM multi-clientes com Next.js, Supabase e IA — do banco de dados ao deploy.
 Também tenho experiência em liderança de equipe e em ensinar programação.`,
@@ -255,6 +256,7 @@ Também tenho experiência em liderança de equipe e em ensinar programação.`,
       ],
       idiomas: "idiomas", idiomasTxt: "Português (nativo) · Inglês (intermediário) · Espanhol (intermediário)",
       aberta: "Aberta a oportunidades como Desenvolvedora Júnior.",
+      copiarDica: "digite discord para copiar", copiado: "— usuário copiado para a área de transferência",
       ouvindo: "o que estou ouvindo",
       abrindo: "abrindo", abrindoEmail: "abrindo o cliente de e-mail...",
       carregando: "buscando dados no GitHub...", erroApi: "não consegui falar com o GitHub agora. Tente de novo em instantes.",
@@ -291,7 +293,7 @@ Também tenho experiência em liderança de equipe e em ensinar programação.`,
         projetos: "what I've built", stack: "technologies I use", formacao: "education and languages",
         contato: "where to find me", neofetch: "live system summary",
         github: "my repositories, live", tema: "changes the color theme", lang: "changes the language (pt / en)",
-        whatsapp: "opens a WhatsApp chat", linkedin: "opens my LinkedIn", email: "sends an email", clear: "clears the screen",
+        whatsapp: "opens a WhatsApp chat", discord: "copies my Discord username", linkedin: "opens my LinkedIn", email: "sends an email", clear: "clears the screen",
       },
       sobre: `Graduated in Systems Analysis and Development, with hands-on experience in web and mobile applications and systems integration. I've helped build Full Stack solutions for real clients, and today I'm building a multi-tenant CRM with Next.js, Supabase and AI — from the database to the deploy.
 I also have experience leading teams and teaching programming.`,
@@ -332,6 +334,7 @@ I also have experience leading teams and teaching programming.`,
       ],
       idiomas: "languages", idiomasTxt: "Portuguese (native) · English (intermediate) · Spanish (intermediate)",
       aberta: "Open to opportunities as a Junior Developer.",
+      copiarDica: "type discord to copy", copiado: "— username copied to clipboard",
       ouvindo: "what I'm listening to",
       abrindo: "opening", abrindoEmail: "opening your email client...",
       carregando: "fetching data from GitHub...", erroApi: "couldn't reach GitHub right now. Try again in a moment.",
@@ -426,7 +429,7 @@ I also have experience leading teams and teaching programming.`,
   // ================= Comandos =================
   const COMANDOS = {
     help: { run: () => {
-      const lista = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "linkedin", "email", "tema", "lang", "clear", "help"];
+      const lista = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "discord", "linkedin", "email", "tema", "lang", "clear", "help"];
       return `<div class="grid">${lista.map((c) => `<span class="c-green">${nomeCmd(c)}</span><span class="c-comment">${L().desc[c]}</span>`).join("")}</div>
 <span class="c-comment">${L().tip}</span>`;
     } },
@@ -447,6 +450,7 @@ ${p.desc}
     contato: { run: () => `<div class="grid">${[
       ["email", `<a href="mailto:${PERFIL.email}">${PERFIL.email}</a>`],
       ["whatsapp", link(PERFIL.links.whatsapp, PERFIL.whatsapp)],
+      ["discord", `<span class="c-purple">${PERFIL.discord}</span> <span class="c-comment">(${L().copiarDica})</span>`],
       ["linkedin", link(PERFIL.links.linkedin, "in/maria-clara-galvao")],
       ["github", link(PERFIL.links.github, USER)],
       ["instagram", link(PERFIL.links.instagram, "@mgalvao.png")],
@@ -492,6 +496,10 @@ ${p.desc}
       return L().langOk;
     } },
     whatsapp: { run: () => abrir(PERFIL.links.whatsapp) },
+    discord: { run: () => {
+      try { navigator.clipboard.writeText(PERFIL.discord); } catch {}
+      return `<span class="c-purple">${PERFIL.discord}</span> <span class="c-comment">${L().copiado}</span>`;
+    } },
     linkedin: { run: () => abrir(PERFIL.links.linkedin) },
     email: { run: () => { location.href = `mailto:${PERFIL.email}`; return `<span class="c-comment">${L().abrindoEmail}</span>`; } },
     clear: { run: () => { out.innerHTML = ""; return null; } },
@@ -577,7 +585,7 @@ ${p.desc}
     else if (e.key === "Tab") {
       e.preventDefault();
       const v = input.value.trim().toLowerCase();
-      const nomes = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "linkedin", "email", "tema", "lang", "clear", "help"].map(nomeCmd);
+      const nomes = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "discord", "linkedin", "email", "tema", "lang", "clear", "help"].map(nomeCmd);
       const op = nomes.filter((c) => c.startsWith(v));
       if (op.length === 1) input.value = op[0];
       else if (op.length > 1) { imprimir(prompt() + esc(input.value)); imprimir(op.map((o) => `<span class="c-green">${o}</span>`).join("  ")); }

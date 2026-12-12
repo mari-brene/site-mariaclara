@@ -176,6 +176,7 @@
       spotify: "https://open.spotify.com/user/22i3f4d5jbavg5gfcmtroaizq",
       whatsapp: "https://wa.me/5538999368705",
       discord: "https://discord.com/users/1560121893405855885",
+      fortnite: "https://www.fortnite.com/@mari-brene",
       projeto: "https://github.com/mari-brene/sistema-leads-mvp",
     },
   };
@@ -216,7 +217,7 @@
         projetos: "o que já construí", stack: "tecnologias que uso", formacao: "formação e idiomas",
         contato: "onde me encontrar", neofetch: "resumo do sistema, ao vivo",
         github: "meus repositórios, ao vivo", tema: "troca o tema de cores", lang: "muda o idioma (pt / en)",
-        whatsapp: "abre conversa no WhatsApp", discord: "abre meu perfil no Discord", linkedin: "abre meu LinkedIn", email: "envia um e-mail", clear: "limpa a tela",
+        whatsapp: "abre conversa no WhatsApp", discord: "abre meu perfil no Discord", fortnite: "abre minha página de criadora no Fortnite", linkedin: "abre meu LinkedIn", email: "envia um e-mail", clear: "limpa a tela",
       },
       sobre: "Sou formada em Análise e Desenvolvimento de Sistemas e gosto de transformar problemas do dia a dia em software simples de usar. Trabalho do front-end ao banco de dados, em aplicações web e mobile.",
       foco: "aplicações web e mobile full stack",
@@ -301,7 +302,7 @@
         projetos: "what I've built", stack: "technologies I use", formacao: "education and languages",
         contato: "where to find me", neofetch: "live system summary",
         github: "my repositories, live", tema: "changes the color theme", lang: "changes the language (pt / en)",
-        whatsapp: "opens a WhatsApp chat", discord: "opens my Discord profile", linkedin: "opens my LinkedIn", email: "sends an email", clear: "clears the screen",
+        whatsapp: "opens a WhatsApp chat", discord: "opens my Discord profile", fortnite: "opens my Fortnite creator page", linkedin: "opens my LinkedIn", email: "sends an email", clear: "clears the screen",
       },
       sobre: "I graduated in Systems Analysis and Development and I like turning everyday problems into software that's simple to use. I work from the front end to the database, on web and mobile apps.",
       foco: "full stack web and mobile applications",
@@ -444,14 +445,14 @@
   // ================= Comandos =================
   const COMANDOS = {
     help: { run: () => {
-      const lista = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "discord", "linkedin", "email", "tema", "lang", "clear", "help"];
+      const lista = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "discord", "fortnite", "linkedin", "email", "tema", "lang", "clear", "help"];
       return `<div class="grid">${lista.map((c) => `<span class="c-green">${nomeCmd(c)}</span><span class="c-comment">${L().desc[c]}</span>`).join("")}</div>
 <span class="c-comment">${L().tip}</span>`;
     } },
     sobre: { run: () => {
       const R = L().rotulos;
       return `<span class="tag">${PERFIL.nome}</span>
-<div class="grid">${linha(R.cargo, L().cargo)}${linha(R.local, L().local)}${linha(R.foco, L().foco)}${linha(R.tambem, L().tambemTxt)}${linha(R.idiomas, L().idiomasCurto)}${linha(R.status, `<span class="c-green">● ${L().statusTxt}</span>`)}</div>
+<div class="grid">${linha(R.cargo, L().cargo)}${linha(R.local, L().local)}${linha(R.foco, L().foco)}${linha(R.tambem, link(PERFIL.links.fortnite, L().tambemTxt))}${linha(R.idiomas, L().idiomasCurto)}${linha(R.status, `<span class="c-green">● ${L().statusTxt}</span>`)}</div>
 ${L().sobre}
 
 <span class="c-pink">${R.destaques}</span>
@@ -471,6 +472,7 @@ ${p.desc}
       ["email", `<a href="mailto:${PERFIL.email}">${PERFIL.email}</a>`],
       ["whatsapp", link(PERFIL.links.whatsapp, PERFIL.whatsapp)],
       ["discord", link(PERFIL.links.discord, PERFIL.discord)],
+      ["fortnite", link(PERFIL.links.fortnite, "@mari-brene")],
       ["linkedin", link(PERFIL.links.linkedin, "in/maria-clara-galvao")],
       ["github", link(PERFIL.links.github, USER)],
       ["instagram", link(PERFIL.links.instagram, "@mgalvao.png")],
@@ -517,6 +519,7 @@ ${p.desc}
     } },
     whatsapp: { run: () => abrir(PERFIL.links.whatsapp) },
     discord: { run: () => abrir(PERFIL.links.discord) },
+    fortnite: { run: () => abrir(PERFIL.links.fortnite) },
     linkedin: { run: () => abrir(PERFIL.links.linkedin) },
     email: { run: () => { location.href = `mailto:${PERFIL.email}`; return `<span class="c-comment">${L().abrindoEmail}</span>`; } },
     clear: { run: () => { out.innerHTML = ""; return null; } },
@@ -602,7 +605,7 @@ ${p.desc}
     else if (e.key === "Tab") {
       e.preventDefault();
       const v = input.value.trim().toLowerCase();
-      const nomes = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "discord", "linkedin", "email", "tema", "lang", "clear", "help"].map(nomeCmd);
+      const nomes = ["sobre", "experiencia", "projetos", "stack", "formacao", "contato", "neofetch", "github", "whatsapp", "discord", "fortnite", "linkedin", "email", "tema", "lang", "clear", "help"].map(nomeCmd);
       const op = nomes.filter((c) => c.startsWith(v));
       if (op.length === 1) input.value = op[0];
       else if (op.length > 1) { imprimir(prompt() + esc(input.value)); imprimir(op.map((o) => `<span class="c-green">${o}</span>`).join("  ")); }

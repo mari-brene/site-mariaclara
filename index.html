@@ -218,9 +218,17 @@
         github: "meus repositórios, ao vivo", tema: "troca o tema de cores", lang: "muda o idioma (pt / en)",
         whatsapp: "abre conversa no WhatsApp", discord: "abre meu perfil no Discord", linkedin: "abre meu LinkedIn", email: "envia um e-mail", clear: "limpa a tela",
       },
-      sobre: `Graduada em Análise e Desenvolvimento de Sistemas, com experiência prática em aplicações web e mobile e integração de sistemas.
-Também tenho experiência em liderança de equipe e em ensinar programação.`,
+      sobre: "Sou formada em Análise e Desenvolvimento de Sistemas e gosto de transformar problemas do dia a dia em software simples de usar. Trabalho do front-end ao banco de dados, em aplicações web e mobile.",
       foco: "aplicações web e mobile full stack",
+      rotulos: { cargo: "cargo", local: "local", foco: "foco", tambem: "também", idiomas: "idiomas", status: "status", destaques: "destaques" },
+      tambemTxt: "criadora no Fortnite (UEFN) · Verse",
+      idiomasCurto: "português · inglês · espanhol",
+      statusTxt: "aberta a oportunidades",
+      destaques: [
+        "Presidi a Techfy Empresa Júnior, liderando equipe, captação e entrega de projetos.",
+        "Ensinei desenvolvimento de jogos para crianças com Verse e Lua, no UEFN e no Roblox Studio.",
+        "Cuidei de mais de 200 computadores em 15 escolas e reduzi em 30% o tempo de inatividade.",
+      ],
       vejaTambem: "# veja também: experiencia, projetos, contato",
       experiencia: [
         { cargo: "Instrutora de Desenvolvimento de Jogos", onde: "Arcade Academy", meta: "Joinville, SC · out/2025 – dez/2025 · temporário",
@@ -295,9 +303,17 @@ Também tenho experiência em liderança de equipe e em ensinar programação.`,
         github: "my repositories, live", tema: "changes the color theme", lang: "changes the language (pt / en)",
         whatsapp: "opens a WhatsApp chat", discord: "opens my Discord profile", linkedin: "opens my LinkedIn", email: "sends an email", clear: "clears the screen",
       },
-      sobre: `Graduated in Systems Analysis and Development, with hands-on experience in web and mobile applications and systems integration.
-I also have experience leading teams and teaching programming.`,
+      sobre: "I graduated in Systems Analysis and Development and I like turning everyday problems into software that's simple to use. I work from the front end to the database, on web and mobile apps.",
       foco: "full stack web and mobile applications",
+      rotulos: { cargo: "role", local: "location", foco: "focus", tambem: "also", idiomas: "languages", status: "status", destaques: "highlights" },
+      tambemTxt: "Fortnite creator (UEFN) · Verse",
+      idiomasCurto: "Portuguese · English · Spanish",
+      statusTxt: "open to opportunities",
+      destaques: [
+        "Served as president of Techfy Junior Enterprise, leading the team, client acquisition and project delivery.",
+        "Taught game development to kids with Verse and Lua, on UEFN and Roblox Studio.",
+        "Looked after 200+ computers across 15 schools and cut downtime by 30%.",
+      ],
       vejaTambem: "# see also: experience, projects, contact",
       experiencia: [
         { cargo: "Game Development Instructor", onde: "Arcade Academy", meta: "Joinville, SC · Oct 2025 – Dec 2025 · temporary",
@@ -432,10 +448,15 @@ I also have experience leading teams and teaching programming.`,
       return `<div class="grid">${lista.map((c) => `<span class="c-green">${nomeCmd(c)}</span><span class="c-comment">${L().desc[c]}</span>`).join("")}</div>
 <span class="c-comment">${L().tip}</span>`;
     } },
-    sobre: { run: () => `<span class="tag">${PERFIL.nome}</span>
-<div class="grid">${linha(lang === "pt" ? "cargo" : "role", L().cargo)}${linha(lang === "pt" ? "local" : "location", L().local)}${linha(lang === "pt" ? "foco" : "focus", L().foco)}</div>
+    sobre: { run: () => {
+      const R = L().rotulos;
+      return `<span class="tag">${PERFIL.nome}</span>
+<div class="grid">${linha(R.cargo, L().cargo)}${linha(R.local, L().local)}${linha(R.foco, L().foco)}${linha(R.tambem, L().tambemTxt)}${linha(R.idiomas, L().idiomasCurto)}${linha(R.status, `<span class="c-green">● ${L().statusTxt}</span>`)}</div>
 ${L().sobre}
-<span class="c-comment">${L().vejaTambem}</span>` },
+
+<span class="c-pink">${R.destaques}</span>
+<div class="job"><ul>${L().destaques.map((d) => `<li>${d}</li>`).join("")}</ul></div><span class="c-comment">${L().vejaTambem}</span>`;
+    } },
     experiencia: { run: () => L().experiencia.map((j) => `<div class="job"><span class="c-pink">${j.cargo}</span> <span class="c-comment">@</span> <span class="c-yellow">${j.onde}</span>
 <span class="meta">${j.meta}</span>
 <ul>${j.itens.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("") + `<span class="c-comment">${L().voluntario}</span>` },
